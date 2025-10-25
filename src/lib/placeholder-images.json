@@ -1,3 +1,88 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "ad-1",
+      "description": "Advertisement for a new gaming laptop",
+      "imageUrl": "https://images.unsplash.com/photo-1611078489935-0cb964de46d6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxnYW1pbmclMjBsYXB0b3B8ZW58MHx8fHwxNzYxMzMyMDQyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "gaming laptop"
+    },
+    {
+      "id": "ad-2",
+      "description": "Advertisement for custom PC building services",
+      "imageUrl": "https://images.unsplash.com/photo-1741234491537-70994b652174?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjdXN0b20lMjBjb21wdXRlcnxlbnwwfHx8fDE3NjEzMzY3NjR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "custom computer"
+    },
+    {
+      "id": "ad-3",
+      "description": "Advertisement for a sale on accessories",
+      "imageUrl": "https://images.unsplash.com/photo-1566793474285-2decf0fc182a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHx0ZWNoJTIwYWNjZXNzb3JpZXN8ZW58MHx8fHwxNzYxMjg2NjUxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "tech accessories"
+    },
+    {
+      "id": "laptop-x1",
+      "description": "A sleek and powerful laptop",
+      "imageUrl": "https://images.unsplash.com/photo-1624222243560-347b3f7d6fa0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxtb2Rlcm4lMjBsYXB0b3B8ZW58MHx8fHwxNzYxMjk3ODM5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "modern laptop"
+    },
+    {
+      "id": "laptop-gamer-pro",
+      "description": "A high-end gaming laptop with RGB lighting",
+      "imageUrl": "https://images.unsplash.com/photo-1623934199716-dc28818a6ec7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxnYW1pbmclMjBsYXB0b3B8ZW58MHx8fHwxNzYxMzMyMDQyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "gaming laptop"
+    },
+    {
+      "id": "laptop-ultrabook-z",
+      "description": "An ultra-thin and light business laptop",
+      "imageUrl": "https://images.unsplash.com/photo-1754330895582-b2e65c630f7a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx1bHRyYWJvb2t8ZW58MHx8fHwxNzYxMzY0ODQ2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "ultrabook"
+    },
+    {
+      "id": "desktop-titan",
+      "description": "A powerful desktop computer for professionals",
+      "imageUrl": "https://images.unsplash.com/photo-1502209877429-d7c6df9eb3f9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxkZXNrdG9wJTIwY29tcHV0ZXJ8ZW58MHx8fHwxNzYxMzkxOTgzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "desktop computer"
+    },
+    {
+      "id": "desktop-gaming-rig",
+      "description": "A customizable gaming desktop with a clear side panel",
+      "imageUrl": "https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxnYW1pbmclMjBwY3xlbnwwfHx8fDE3NjEzNjAzMzl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "gaming pc"
+    },
+    {
+      "id": "gpu-xtreme",
+      "description": "A high-performance graphics card",
+      "imageUrl": "https://images.unsplash.com/photo-1621164071312-67bb68821b3f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxncmFwaGljcyUyMGNhcmR8ZW58MHx8fHwxNzYxMzkxOTgzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "graphics card"
+    },
+    {
+      "id": "ram-hyper-speed",
+      "description": "A set of high-speed RAM modules",
+      "imageUrl": "https://images.unsplash.com/photo-1541029071515-84cc54f84dc5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxjb21wdXRlciUyMHJhbXxlbnwwfHx8fDE3NjEzOTE5ODN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "computer ram"
+    },
+    {
+      "id": "ssd-velocity",
+      "description": "A fast solid-state drive",
+      "imageUrl": "https://images.unsplash.com/photo-1610415221895-eae9db54b497?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxzc2QlMjBkcml2ZXxlbnwwfHx8fDE3NjEzOTE5ODN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "ssd drive"
+    },
+    {
+      "id": "keyboard-mech-pro",
+      "description": "A mechanical keyboard for typing enthusiasts",
+      "imageUrl": "https://images.unsplash.com/photo-1625130694338-4110ba634e59?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxtZWNoYW5pY2FsJTIwa2V5Ym9hcmR8ZW58MHx8fHwxNzYxMzg4NjU3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "mechanical keyboard"
+    },
+    {
+      "id": "mouse-laser-precision",
+      "description": "A high-precision laser gaming mouse",
+      "imageUrl": "https://images.unsplash.com/photo-1631749352438-7d576312185d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxnYW1pbmclMjBtb3VzZXxlbnwwfHx8fDE3NjEzMDQ0OTR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "gaming mouse"
+    },
+    {
+      "id": "monitor-ultra-wide",
+      "description": "An ultra-wide curved monitor for immersive experiences",
+      "imageUrl": "https://images.unsplash.com/photo-1703628115946-21c57c659604?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHx1bHRyYXdpZGUlMjBtb25pdG9yfGVufDB8fHx8MTc2MTM5MTk4M3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "ultrawide monitor"
+    }
+  ]
 }
