@@ -78,7 +78,7 @@ export function CartSheet({ children }: { children: React.ReactNode }) {
               <Separator />
               <div className="flex justify-between items-center font-bold text-lg">
                 <span>Subtotal</span>
-                <span>${cartTotal.toFixed(2)}</span>
+                <span>₹{cartTotal.toFixed(2)}</span>
               </div>
               <Button size="lg" className="w-full bg-accent hover:bg-accent/90 text-accent-foreground">
                 Checkout

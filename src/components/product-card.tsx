@@ -38,7 +38,7 @@ export function ProductCard({ product }: ProductCardProps) {
         <CardFooter className="p-4 flex justify-between items-center">
           <div className="flex items-center font-bold text-lg">
             <Tag className="h-4 w-4 mr-2 text-primary" />
-            <span>${product.price.toFixed(2)}</span>
+            <span>₹{product.price.toFixed(2)}</span>
           </div>
           <Button variant="outline" size="sm" className="opacity-0 group-hover:opacity-100 transition-opacity">
             <Eye className="mr-2 h-4 w-4" />

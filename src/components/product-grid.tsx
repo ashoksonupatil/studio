@@ -25,10 +25,11 @@ export function ProductGrid({ allProducts }: ProductGridProps) {
   const [selectedCategories, setSelectedCategories] = useState<string[]>(initialCategory ? [initialCategory] : []);
   
   const [selectedBrands, setSelectedBrands] = useState<string[]>([]);
-  const [priceRange, setPriceRange] = useState<[number]>([5000]);
+  const [priceRange, setPriceRange] = useState<[number]>([400000]);
 
   const brands = useMemo(() => Array.from(new Set(allProducts.map(p => p.brand))), [allProducts]);
   const categories = useMemo(() => Array.from(new Set(allProducts.map(p => p.category))), [allProducts]);
+  const maxPrice = useMemo(() => Math.max(...allProducts.map(p => p.price)), [allProducts]);
 
   useEffect(() => {
     // This effect listens to URL changes for search term
@@ -58,6 +59,10 @@ export function ProductGrid({ allProducts }: ProductGridProps) {
 
     setFilteredProducts(products);
   }, [searchTerm, selectedCategories, selectedBrands, priceRange, allProducts]);
+
+  useEffect(() => {
+    setPriceRange([maxPrice]);
+  }, [maxPrice]);
 
   const handleCategoryChange = (category: string) => {
     setSelectedCategories(prev =>
@@ -114,13 +119,13 @@ export function ProductGrid({ allProducts }: ProductGridProps) {
         <CardContent>
           <div className="flex justify-between items-center mb-4">
             <Label>Max Price:</Label>
-            <span className="font-bold text-primary">${priceRange[0]}</span>
+            <span className="font-bold text-primary">₹{priceRange[0]}</span>
           </div>
           <Slider
             value={priceRange}
             onValueChange={(value) => setPriceRange(value as [number])}
-            max={5000}
-            step={100}
+            max={maxPrice}
+            step={1000}
           />
         </CardContent>
       </Card>
@@ -131,7 +136,7 @@ export function ProductGrid({ allProducts }: ProductGridProps) {
         onClick={() => {
             setSelectedCategories([]);
             setSelectedBrands([]);
-            setPriceRange([5000]);
+            setPriceRange([maxPrice]);
         }}
       >
         <X className="mr-2 h-4 w-4" /> Clear Filters

@@ -69,7 +69,7 @@ export function ProductCustomizer({ product }: ProductCustomizerProps) {
                        <RadioGroupItem value={value.label} id={`${option.name}-${value.label}`} className="sr-only" />
                       <span>{value.label}</span>
                       {value.priceModifier > 0 && (
-                        <span className="text-xs text-muted-foreground">(+${value.priceModifier})</span>
+                        <span className="text-xs text-muted-foreground">(+₹{value.priceModifier})</span>
                       )}
                     </Label>
                   ))}
@@ -83,7 +83,7 @@ export function ProductCustomizer({ product }: ProductCustomizerProps) {
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div className="flex items-center gap-2">
             <Tag className="h-6 w-6 text-primary" />
-            <span className="text-3xl font-bold">${currentPrice.toFixed(2)}</span>
+            <span className="text-3xl font-bold">₹{currentPrice.toFixed(2)}</span>
           </div>
           <Button size="lg" onClick={handleAddToCart} className="w-full sm:w-auto">
             <ShoppingCart className="mr-2 h-5 w-5" /> Add to Cart
