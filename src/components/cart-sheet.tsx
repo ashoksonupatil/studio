@@ -15,7 +15,7 @@ import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Input } from "./ui/input";
 import { ScrollArea } from "./ui/scroll-area";
 import { Separator } from "./ui/separator";
-import { Minus, Plus, ShoppingCart, Trash2 } from "lucide-react";
+import { Minus, Plus, ShoppingBag, Trash2 } from "lucide-react";
 
 export function CartSheet({ children }: { children: React.ReactNode }) {
   const { cartItems, cartTotal, cartCount, updateItemQuantity, removeItem, clearCart } = useCart();
@@ -29,7 +29,7 @@ export function CartSheet({ children }: { children: React.ReactNode }) {
       <SheetTrigger asChild>{children}</SheetTrigger>
       <SheetContent className="flex flex-col">
         <SheetHeader>
-          <SheetTitle className="font-headline text-2xl">Shopping Cart ({cartCount})</SheetTitle>
+          <SheetTitle className="font-headline text-2xl">Shopping Bag ({cartCount})</SheetTitle>
         </SheetHeader>
         {cartItems.length > 0 ? (
           <>
@@ -80,17 +80,17 @@ export function CartSheet({ children }: { children: React.ReactNode }) {
                 <span>Subtotal</span>
                 <span>₹{cartTotal.toFixed(2)}</span>
               </div>
-              <Button size="lg" className="w-full bg-accent hover:bg-accent/90 text-accent-foreground">
+              <Button size="lg" className="w-full bg-primary hover:bg-primary/90 text-primary-foreground">
                 Checkout
               </Button>
-              <Button variant="outline" onClick={clearCart}>Clear Cart</Button>
+              <Button variant="outline" onClick={clearCart}>Clear Bag</Button>
             </SheetFooter>
           </>
         ) : (
           <div className="flex-grow flex flex-col items-center justify-center gap-4 text-center">
-            <ShoppingCart className="h-24 w-24 text-muted-foreground/50" />
-            <h3 className="font-headline text-2xl">Your Cart is Empty</h3>
-            <p className="text-muted-foreground">Add some tech to your cart to get started.</p>
+            <ShoppingBag className="h-24 w-24 text-muted-foreground/50" />
+            <h3 className="font-headline text-2xl">Your Bag is Empty</h3>
+            <p className="text-muted-foreground">Add some items to your bag to get started.</p>
           </div>
         )}
       </SheetContent>

@@ -11,15 +11,24 @@ import { Slider } from '@/components/ui/slider';
 import { Button } from './ui/button';
 import { Filter, X } from 'lucide-react';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from './ui/sheet';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
 
 type ProductGridProps = {
   allProducts: Product[];
 };
 
+type SortOption = 'newest' | 'price-asc' | 'price-desc' | 'rating';
+
 export function ProductGrid({ allProducts }: ProductGridProps) {
   const searchParams = useSearchParams();
   const [filteredProducts, setFilteredProducts] = useState<Product[]>(allProducts);
   const [searchTerm, setSearchTerm] = useState(searchParams.get('q') || '');
+  const [sortOption, setSortOption] = useState<SortOption>('newest');
   
   const initialCategory = searchParams.get('category');
   const [selectedCategories, setSelectedCategories] = useState<string[]>(initialCategory ? [initialCategory] : []);
@@ -38,7 +47,7 @@ export function ProductGrid({ allProducts }: ProductGridProps) {
   }, [searchParams]);
 
   useEffect(() => {
-    let products = allProducts;
+    let products = [...allProducts];
 
     if (searchTerm) {
       products = products.filter(p =>
@@ -56,9 +65,26 @@ export function ProductGrid({ allProducts }: ProductGridProps) {
     }
 
     products = products.filter(p => p.price <= priceRange[0]);
+    
+    switch (sortOption) {
+      case 'price-asc':
+        products.sort((a, b) => a.price - b.price);
+        break;
+      case 'price-desc':
+        products.sort((a, b) => b.price - a.price);
+        break;
+      // case 'rating':
+      //   products.sort((a, b) => (b.rating || 0) - (a.rating || 0));
+      //   break;
+      case 'newest':
+      default:
+        // Assuming products are already somewhat sorted by newest if they have IDs
+        products.sort((a, b) => parseInt(b.id) - parseInt(a.id));
+        break;
+    }
 
     setFilteredProducts(products);
-  }, [searchTerm, selectedCategories, selectedBrands, priceRange, allProducts]);
+  }, [searchTerm, selectedCategories, selectedBrands, priceRange, allProducts, sortOption]);
 
   useEffect(() => {
     setPriceRange([maxPrice]);
@@ -134,7 +160,7 @@ export function ProductGrid({ allProducts }: ProductGridProps) {
         variant="outline" 
         className="w-full"
         onClick={() => {
-            setSelectedCategories([]);
+            setSelectedCategories(initialCategory ? [initialCategory] : []);
             setSelectedBrands([]);
             setPriceRange([maxPrice]);
         }}
@@ -145,28 +171,45 @@ export function ProductGrid({ allProducts }: ProductGridProps) {
   );
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-4 gap-8 items-start">
-      <aside className="hidden md:block md:col-span-1 sticky top-24">
+    <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 items-start">
+      <aside className="hidden lg:block lg:col-span-1 sticky top-24">
+        <h2 className="text-lg font-bold mb-4">FILTERS</h2>
         <Filters />
       </aside>
+      
+      <main className="lg:col-span-4">
+        <div className="flex justify-between items-center mb-4">
+          <div className="lg:hidden">
+            <Sheet>
+              <SheetTrigger asChild>
+                <Button variant="outline"><Filter className="mr-2 h-4 w-4" /> Filters</Button>
+              </SheetTrigger>
+              <SheetContent>
+                <SheetHeader><SheetTitle>Filter Products</SheetTitle></SheetHeader>
+                <div className="py-4">
+                    <Filters />
+                </div>
+              </SheetContent>
+            </Sheet>
+          </div>
+          <div className="text-sm text-muted-foreground">{filteredProducts.length} items found</div>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="outline">
+                Sort by: {sortOption.replace('-', ' ')}
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent>
+              <DropdownMenuItem onSelect={() => setSortOption('newest')}>Newest</DropdownMenuItem>
+              {/* <DropdownMenuItem onSelect={() => setSortOption('rating')}>Rating</DropdownMenuItem> */}
+              <DropdownMenuItem onSelect={() => setSortOption('price-asc')}>Price: Low to High</DropdownMenuItem>
+              <DropdownMenuItem onSelect={() => setSortOption('price-desc')}>Price: High to Low</DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </div>
 
-      <div className="md:hidden mb-4">
-        <Sheet>
-          <SheetTrigger asChild>
-            <Button variant="outline"><Filter className="mr-2 h-4 w-4" /> Filters</Button>
-          </SheetTrigger>
-          <SheetContent>
-            <SheetHeader><SheetTitle>Filter Products</SheetTitle></SheetHeader>
-            <div className="py-4">
-                <Filters />
-            </div>
-          </SheetContent>
-        </Sheet>
-      </div>
-
-      <main className="md:col-span-3">
         {filteredProducts.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4">
             {filteredProducts.map(product => (
               <ProductCard key={product.id} product={product} />
             ))}

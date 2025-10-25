@@ -11,16 +11,12 @@ import {
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { cn } from "@/lib/utils";
 import { Card, CardContent } from "./ui/card";
-import {
-  type EmblaCarouselType,
-  type EmblaPluginType,
-} from 'embla-carousel-react'
-import { useCallback, useEffect, useRef } from 'react'
+import { useRef } from 'react'
 import Autoplay from 'embla-carousel-autoplay'
 
 const adImages = PlaceHolderImages.filter(img => img.id.startsWith("ad-"));
 const deals = [
-  "FREE SHIPPING ON ORDERS OVER $50",
+  "FREE SHIPPING ON ORDERS OVER ₹2000",
   "UP TO 30% OFF ON GAMING LAPTOPS",
   "NEW ARRIVALS: HYPERSPEED RAM",
   "BUILD YOUR CUSTOM PC TODAY",

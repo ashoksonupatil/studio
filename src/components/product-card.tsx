@@ -2,9 +2,9 @@ import Link from "next/link";
 import Image from "next/image";
 import { type Product } from "@/lib/data";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
+import { Heart } from "lucide-react";
 import { Button } from "./ui/button";
-import { Eye, Tag } from "lucide-react";
 
 type ProductCardProps = {
   product: Product;
@@ -14,11 +14,11 @@ export function ProductCard({ product }: ProductCardProps) {
   const image = PlaceHolderImages.find(img => img.id === product.imageId);
 
   return (
-    <Link href={`/product/${product.slug}`} className="group">
-      <Card className="h-full flex flex-col overflow-hidden transition-all duration-300 hover:border-primary hover:shadow-lg hover:shadow-primary/20">
-        <CardHeader className="p-0">
+    <Link href={`/product/${product.slug}`} className="group block">
+      <Card className="h-full flex flex-col overflow-hidden transition-all duration-300 border-transparent hover:border-border hover:shadow-xl">
+        <div className="relative">
           {image && (
-            <div className="aspect-w-4 aspect-h-3 relative overflow-hidden">
+            <div className="aspect-[3/4] relative overflow-hidden">
               <Image
                 src={image.imageUrl}
                 alt={product.name}
@@ -28,23 +28,16 @@ export function ProductCard({ product }: ProductCardProps) {
               />
             </div>
           )}
-        </CardHeader>
-        <CardContent className="p-4 flex-grow">
-          <CardTitle className="text-lg font-headline leading-tight mb-2 group-hover:text-primary transition-colors">
-            {product.name}
-          </CardTitle>
-          <p className="text-sm text-muted-foreground">{product.brand}</p>
+           <Button variant="outline" size="icon" className="absolute top-2 right-2 h-8 w-8 bg-background/80 hover:bg-background backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity">
+              <Heart className="h-4 w-4" />
+              <span className="sr-only">Wishlist</span>
+            </Button>
+        </div>
+        <CardContent className="p-3 text-left">
+          <p className="text-sm font-bold text-foreground">{product.brand}</p>
+          <p className="text-sm text-muted-foreground truncate">{product.name}</p>
+          <p className="text-sm font-bold mt-1">₹{product.price.toFixed(2)}</p>
         </CardContent>
-        <CardFooter className="p-4 flex justify-between items-center">
-          <div className="flex items-center font-bold text-lg">
-            <Tag className="h-4 w-4 mr-2 text-primary" />
-            <span>₹{product.price.toFixed(2)}</span>
-          </div>
-          <Button variant="outline" size="sm" className="opacity-0 group-hover:opacity-100 transition-opacity">
-            <Eye className="mr-2 h-4 w-4" />
-            View
-          </Button>
-        </CardFooter>
       </Card>
     </Link>
   );
