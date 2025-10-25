@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Computer, Heart, Menu, Search, ShoppingBag, User } from "lucide-react";
+import { Computer, Heart, Menu, PlusCircle, Search, ShoppingBag, User } from "lucide-react";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useDebouncedCallback } from "use-debounce";
 
@@ -71,6 +71,9 @@ export function SiteHeader() {
                   {link.name}
                 </Link>
               ))}
+               <Link href="/add-product" className="transition-colors hover:text-foreground/80 text-foreground/60">
+                  Add Product
+                </Link>
             </nav>
           </SheetContent>
         </Sheet>
@@ -112,6 +115,12 @@ export function SiteHeader() {
             </div>
           </div>
           <nav className="flex items-center gap-2">
+            <Link href="/add-product">
+              <Button variant="ghost" className="flex-col h-auto p-2">
+                <PlusCircle className="h-5 w-5" />
+                <span className="text-xs">Add</span>
+              </Button>
+            </Link>
             <Link href="/login">
               <Button variant="ghost" className="flex-col h-auto p-2">
                 <User className="h-5 w-5" />
