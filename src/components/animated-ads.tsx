@@ -141,23 +141,77 @@ export function Autoplay(
     playing: false,
     ticking: false
   })
+
+  let emblaApi: EmblaCarouselType
+  let eventHandler: {
+    on: (evt: string, cb: () => void) => void
+    off: (evt: string, cb: () => void) => void
+  }
+
   const self = {
     name: 'autoplay',
-    init,
-    destroy,
-    play,
-    stop,
-    reset,
-    isPlaying
+    init: init,
+    destroy: destroy,
+    play: play,
+    stop: stop,
+    reset: reset,
+    isPlaying: isPlaying
+  }
+  
+  function play(jumpOverride?: boolean): void {
+    stop()
+    state.current.playing = true
+    state.current.timer = window.setTimeout(next, delay)
+  }
+
+  function stop(): void {
+    if (!state.current.playing) return
+    state.current.playing = false
+    clearTimeout(state.current.timer)
+    state.current.timer = 0
+  }
+
+  function reset(): void {
+    if (!state.current.played) return
+    stop()
+    play()
+  }
+
+  function destroy(): void {
+    stop()
+    state.current.played = false
+  }
+
+  function isPlaying(): boolean {
+    return state.current.playing
+  }
+
+  function next(): void {
+    const { index } = emblaApi.internalEngine()
+    const lastIndex = emblaApi.scrollSnapList().length - 1
+    const nextIndex = index.get() === lastIndex ? 0 : index.get() + 1
+    const canScroll = emblaApi.internalEngine().options.loop || nextIndex !== 0
+
+    if (stopOnLastSnap && nextIndex === 0) {
+      onLastSnap()
+      return
+    }
+    if (canScroll) emblaApi.scrollTo(nextIndex, jump)
+  }
+
+  function onLastSnap(): void {
+    if (state.current.playing) stop()
   }
 
   function init(
-    emblaApi: EmblaCarouselType,
-    eventHandler: {
+    api: EmblaCarouselType,
+    handler: {
       on: (evt: string, cb: () => void) => void
       off: (evt: string, cb: () => void) => void
     }
   ): void {
+    emblaApi = api
+    eventHandler = handler
     const { interaction, slideHandler } = emblaApi.internalEngine()
     const { options: emblaOptions } = emblaApi.internalEngine()
     const emblaRoot = emblaApi.rootNode()
@@ -170,10 +224,6 @@ export function Autoplay(
 
     const playConditionally = (): void => {
       if (playOnInit) play()
-    }
-
-    const onLastSnap = (): void => {
-      if (state.current.playing) stop()
     }
 
     const onSelect = (): void => {
@@ -193,52 +243,6 @@ export function Autoplay(
     const onMouseLeave = (): void => {
       if (!state.current.played) return
       play(jump)
-    }
-
-    function play(jumpOverride?: boolean): void {
-      stop()
-      state.current.playing = true
-      state.current.timer = window.setTimeout(next, delay)
-    }
-
-    function stop(): void {
-      if (!state.current.playing) return
-      state.current.playing = false
-      clearTimeout(state.current.timer)
-      state.current.timer = 0
-    }
-
-    function reset(): void {
-      if (!state.current.played) return
-      stop()
-      play()
-    }
-
-    function destroy(): void {
-      stop()
-      state.current.played = false
-      interactionEvents.forEach((evt) => root.removeEventListener(evt, onInteraction))
-      if (stopOnMouseEnter) {
-        mouseEnterEvents.forEach((evt) => root.removeEventListener(evt, onMouseEnter))
-        mouseLeaveEvents.forEach((evt) => root.removeEventListener(evt, onMouseLeave))
-      }
-    }
-
-    function isPlaying(): boolean {
-      return state.current.playing
-    }
-
-    function next(): void {
-      const { index } = emblaApi.internalEngine()
-      const lastIndex = emblaApi.scrollSnapList().length - 1
-      const nextIndex = index.get() === lastIndex ? 0 : index.get() + 1
-      const canScroll = emblaOptions.loop || nextIndex !== 0
-
-      if (stopOnLastSnap && nextIndex === 0) {
-        onLastSnap()
-        return
-      }
-      if (canScroll) emblaApi.scrollTo(nextIndex, jump)
     }
 
     eventHandler.on('init', playConditionally)
