@@ -16,6 +16,7 @@ import {
   type EmblaPluginType,
 } from 'embla-carousel-react'
 import { useCallback, useEffect, useRef } from 'react'
+import Autoplay from 'embla-carousel-autoplay'
 
 const adImages = PlaceHolderImages.filter(img => img.id.startsWith("ad-"));
 const deals = [
@@ -58,7 +59,7 @@ function Marquee({
 }
 
 export function AnimatedAds() {
-  const autoplayRef = useRef(Autoplay({ delay: 5000 }));
+  const autoplayRef = useRef(Autoplay({ delay: 5000, stopOnInteraction: false }));
   
   return (
     <section className="mb-12 space-y-4">
@@ -68,6 +69,8 @@ export function AnimatedAds() {
           loop: true,
         }}
         plugins={[autoplayRef.current]}
+        onMouseEnter={autoplayRef.current.stop}
+        onMouseLeave={autoplayRef.current.reset}
       >
         <CarouselContent>
           {adImages.map((ad, index) => (
@@ -108,156 +111,4 @@ export function AnimatedAds() {
       </div>
     </section>
   );
-}
-
-// Embla carousel autoplay plugin
-
-type AutoplayOptionsType = {
-  delay?: number
-  jump?: boolean
-  playOnInit?: boolean
-  stopOnInteraction?: boolean
-  stopOnMouseEnter?: boolean
-  stopOnLastSnap?: boolean
-  rootNode?: ((emblaRoot: HTMLElement) => HTMLElement | null) | null
-}
-
-export function Autoplay(
-  options: AutoplayOptionsType = {}
-): EmblaPluginType {
-  const {
-    delay = 4000,
-    jump = false,
-    playOnInit = true,
-    stopOnInteraction = true,
-    stopOnMouseEnter = false,
-    stopOnLastSnap = false,
-    rootNode = null
-  } = options
-
-  const state = useRef({
-    timer: 0,
-    played: false,
-    playing: false,
-    ticking: false
-  })
-
-  let emblaApi: EmblaCarouselType
-  let eventHandler: {
-    on: (evt: string, cb: () => void) => void
-    off: (evt: string, cb: () => void) => void
-  }
-
-  const self = {
-    name: 'autoplay',
-    init: init,
-    destroy: destroy,
-    play: play,
-    stop: stop,
-    reset: reset,
-    isPlaying: isPlaying
-  }
-  
-  function play(jumpOverride?: boolean): void {
-    stop()
-    state.current.playing = true
-    state.current.timer = window.setTimeout(next, delay)
-  }
-
-  function stop(): void {
-    if (!state.current.playing) return
-    state.current.playing = false
-    clearTimeout(state.current.timer)
-    state.current.timer = 0
-  }
-
-  function reset(): void {
-    if (!state.current.played) return
-    stop()
-    play()
-  }
-
-  function destroy(): void {
-    stop()
-    state.current.played = false
-  }
-
-  function isPlaying(): boolean {
-    return state.current.playing
-  }
-
-  function next(): void {
-    const { index } = emblaApi.internalEngine()
-    const lastIndex = emblaApi.scrollSnapList().length - 1
-    const nextIndex = index.get() === lastIndex ? 0 : index.get() + 1
-    const canScroll = emblaApi.internalEngine().options.loop || nextIndex !== 0
-
-    if (stopOnLastSnap && nextIndex === 0) {
-      onLastSnap()
-      return
-    }
-    if (canScroll) emblaApi.scrollTo(nextIndex, jump)
-  }
-
-  function onLastSnap(): void {
-    if (state.current.playing) stop()
-  }
-
-  function init(
-    api: EmblaCarouselType,
-    handler: {
-      on: (evt: string, cb: () => void) => void
-      off: (evt: string, cb: () => void) => void
-    }
-  ): void {
-    emblaApi = api
-    eventHandler = handler
-    const { interaction, slideHandler } = emblaApi.internalEngine()
-    const { options: emblaOptions } = emblaApi.internalEngine()
-    const emblaRoot = emblaApi.rootNode()
-
-    const root = (rootNode && rootNode(emblaRoot)) || emblaRoot
-    let interactionEvents = ['pointerdown', 'keydown']
-    let mouseEnterEvents = ['mouseenter']
-    let mouseLeaveEvents = ['mouseleave']
-    let lastSnapIndex = emblaApi.scrollSnapList().length - 1
-
-    const playConditionally = (): void => {
-      if (playOnInit) play()
-    }
-
-    const onSelect = (): void => {
-      if (stopOnLastSnap && emblaApi.selectedScrollSnap() === lastSnapIndex) {
-        onLastSnap()
-      }
-    }
-
-    const onInteraction = (): void => {
-      if (state.current.playing) stop()
-    }
-
-    const onMouseEnter = (): void => {
-      if (state.current.playing) stop()
-    }
-
-    const onMouseLeave = (): void => {
-      if (!state.current.played) return
-      play(jump)
-    }
-
-    eventHandler.on('init', playConditionally)
-    eventHandler.on('select', onSelect)
-
-    if (stopOnInteraction) {
-      interactionEvents.forEach((evt) => root.addEventListener(evt, onInteraction))
-    }
-    if (stopOnMouseEnter) {
-      mouseEnterEvents.forEach((evt) => root.addEventListener(evt, onMouseEnter))
-      mouseLeaveEvents.forEach((evt) => root.addEventListener(evt, onMouseLeave))
-    }
-
-    state.current.played = true
-  }
-
-  return self
 }
